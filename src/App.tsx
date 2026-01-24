@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
-import Calculator from './pages/Calculator';
+import Calculator from './pages/Calculator/Calculator';
+import Todo from './pages/TodoList/Todo';
 
 function App() {
 
@@ -7,7 +8,8 @@ function App() {
     <>
       <BrowserRouter>        
         <Routes>
-          <Route path="/calculator" element={<Calculator />} />
+          <Route path="/Calculator" element={<Calculator />} />
+          <Route path="/TodoList" element={<Todo />} />
         </Routes>
       </BrowserRouter>
     </>

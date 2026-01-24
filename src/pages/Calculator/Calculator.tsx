@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CalculatorWrap, CalculatorDisplay, CalculatorKeypad, Keys, Operators } from '../styles/Calculator';
+import { CalculatorWrap, CalculatorDisplay, CalculatorKeypad, Keys, Operators } from '../../styles/Calculator/Calculator';
 
 type Operator = '+' | '-' | 'x' | '/';
 
@@ -47,7 +47,7 @@ const Calculator = () => {
 
     const value = event.currentTarget.textContent ?? '0';
 
-    setState((prev) => {
+    setState((prev: CalculatorState) => {
       // 새로운 값인 경우
       if (prev.isNewValue) {
         return {
@@ -84,7 +84,7 @@ const Calculator = () => {
     if (opText !== '+' && opText !== '-' && opText !== 'x' && opText !== '/') return;
     const op: Operator = opText;
 
-    setState((prev) => {
+    setState((prev: CalculatorState) => {
       // 연산자만 바뀌는 경우
       if (prev.operator && prev.isNewValue) {
         return {
@@ -105,7 +105,7 @@ const Calculator = () => {
 
       // 이전값이 있으면 계산 후 결과를 현재값으로 설정
       if (prev.operator) {
-        const result = compute(prev.previousValue, prev.currentValue, prev.operator);
+        const result = compute(prev.previousValue, prev.currentValue, prev.operator as Operator);
         return {
           ...prev,
           currentValue: result,
@@ -117,7 +117,7 @@ const Calculator = () => {
 
       // 이전값 + 연산자 존재하면 계산 후 결과를 현재값으로 설정
       if (prev.operator) {
-        const result = compute(prev.previousValue, prev.currentValue, prev.operator);
+        const result = compute(prev.previousValue, prev.currentValue, prev.operator as Operator);
         return {
           ...prev,
           currentValue: result,
@@ -150,10 +150,10 @@ const Calculator = () => {
   const handleEqualClick = () => {
     console.log('=');
 
-    setState((prev) => {
+    setState((prev: CalculatorState) => {
       if (!prev.previousValue || !prev.operator) return prev;
 
-      const result = compute(prev.previousValue, prev.currentValue, prev.operator);
+      const result = compute(prev.previousValue, prev.currentValue, prev.operator as Operator);
 
       return {
         ...prev,
